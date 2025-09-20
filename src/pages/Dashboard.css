@@ -1,0 +1,125 @@
+/* === CSS Variables for Theming === */
+:root {
+  --sidebar-bg-color: #1e293b;
+  --main-bg-color: #f1f5f9;
+  --text-color-light: #f8fafc;
+  --text-color-dark: #334155;
+  --primary-color: #3b82f6;
+  --hover-bg-color: #334155;
+  --sidebar-width: 260px;
+  --transition-speed: 0.3s ease;
+}
+
+/* === Global Styles === */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--main-bg-color);
+  color: var(--text-color-dark);
+}
+
+/* === Dashboard Layout === */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* === Sidebar Styling === */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--sidebar-bg-color);
+  color: var(--text-color-light);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  transition: width var(--transition-speed);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 25px 30px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-color-light);
+}
+
+.sidebar-nav {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.sidebar-nav li a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 30px;
+  text-decoration: none;
+  color: #cbd5e1; /* Lighter gray for inactive links */
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+  border-left: 4px solid transparent;
+}
+
+.sidebar-nav li a:hover {
+  background-color: var(--hover-bg-color);
+  color: var(--text-color-light);
+}
+
+/* Style for the active NavLink */
+.sidebar-nav li a.active {
+  background-color: var(--hover-bg-color);
+  color: var(--text-color-light);
+  font-weight: 600;
+  border-left: 4px solid var(--primary-color);
+}
+
+.sidebar-nav li a svg {
+  font-size: 1.4rem;
+  width: 24px;
+  text-align: center;
+}
+
+/* === Main Content Styling === */
+.main-content {
+  flex-grow: 1;
+  margin-left: var(--sidebar-width); /* Offset for the fixed sidebar */
+  padding: 40px;
+  background-color: var(--main-bg-color);
+  transition: margin-left var(--transition-speed);
+}
+
+.main-content h1 {
+  font-size: 2.5rem;
+  margin-top: 0;
+  color: var(--text-color-dark);
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.main-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f7f6;
+}
+
+.dashboard-content {
+  flex-grow: 1; /* Allows this element to take up the remaining space */
+  padding: 2rem;
+  overflow-y: auto; /* Adds scrollbar if content is too long */
+}

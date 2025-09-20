@@ -1,0 +1,22 @@
+.features { padding: 6px; }
+.feature-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px;}
+.feature-card {
+  background: rgba(255,255,255,0.20);
+  border-radius: 15px;
+  box-shadow: 0 1px 10px 1px rgba(60,55,90,0.13);
+  padding: 22px 26px;
+  font-size: 1.09rem;
+  color: #313860;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 9px;
+  transition: transform 0.15s, background 0.17s;
+}
+.feature-card:hover {
+  background: rgba(255,255,255,0.34);
+  transform: scale(1.055);
+}
+@media (max-width: 600px) {
+  .feature-grid { flex-direction: column; gap: 9px;}
+  .feature-card { font-size: 0.92rem; padding: 15px 10px;}
+}
